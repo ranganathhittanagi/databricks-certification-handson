@@ -1,0 +1,33 @@
+# Declarative Automation Bundle definition for ordersdataanalysis.
+# See https://docs.databricks.com/dev-tools/bundles/index.html for documentation.
+bundle:
+  name: ordersdataanalysis
+  uuid: d44c07bf-5b06-4488-a6c3-b65d37d9e182
+
+include:
+  - resources/*.yml
+
+variables:
+  catalog:
+    description: The catalog to use
+    default: certification_handson
+  schema:
+    description: The schema to use
+    default: bronze
+
+targets:
+  dev:
+    # 'mode: development' prefixes deployed resources with '[dev my_user_name]' and pauses schedules.
+    mode: development
+    default: true
+    workspace:
+      host: https://dbc-b31a694d-1da3.cloud.databricks.com?w=2563316098530156
+
+  prod:
+    mode: production
+    workspace:
+      host: https://dbc-b31a694d-1da3.cloud.databricks.com?w=2563316098530156
+      root_path: /Workspace/Users/ranganath.hittanagi@rearc.io/.bundle/${bundle.name}/${bundle.target}
+    permissions:
+      - user_name: ranganath.hittanagi@rearc.io
+        level: CAN_MANAGE

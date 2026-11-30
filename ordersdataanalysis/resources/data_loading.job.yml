@@ -1,0 +1,18 @@
+# Job that runs the data_loading notebook (raw customer files -> bronze.customers).
+
+resources:
+  jobs:
+    data_loading_job:
+      name: data_loading_job
+
+      parameters:
+        - name: catalog
+          default: ${var.catalog}
+        - name: schema
+          default: ${var.schema}
+
+      tasks:
+        - task_key: load_customers
+          notebook_task:
+            notebook_path: ../src/data_loading.py
+          # No cluster defined: the task runs on serverless compute.
