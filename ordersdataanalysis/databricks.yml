@@ -12,8 +12,11 @@ variables:
     description: The catalog to use
     default: certification_handson
   schema:
-    description: The schema to use
+    description: The bronze schema (raw data is loaded here)
     default: bronze
+  silver_schema:
+    description: The silver schema (cleaned and enriched tables)
+    default: silver
 
 targets:
   dev:

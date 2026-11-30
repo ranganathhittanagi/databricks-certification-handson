@@ -1,4 +1,4 @@
-# Job that runs the bronze_data_loading notebook (raw files -> bronze.customers, bronze.orders, bronze.products).
+# Job that loads raw files into bronze, then builds the enriched silver tables.
 
 resources:
   jobs:
@@ -10,9 +10,17 @@ resources:
           default: ${var.catalog}
         - name: schema
           default: ${var.schema}
+        - name: silver_schema
+          default: ${var.silver_schema}
 
       tasks:
         - task_key: bronze_data_loading
           notebook_task:
             notebook_path: ../src/bronze_data_loading.py
-          # No cluster defined: the task runs on serverless compute.
+          # No cluster defined: tasks run on serverless compute.
+
+        - task_key: silver_data_enrich
+          depends_on:
+            - task_key: bronze_data_loading
+          notebook_task:
+            notebook_path: ../src/silver_data_enrich.py
