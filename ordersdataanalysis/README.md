@@ -4,9 +4,11 @@ Databricks Asset Bundle for the orders data analysis project.
 
 ## Contents
 
-* `src/data_loading.py` – notebook that loads raw customer files from
-  `/Volumes/certification_handson/bronze/raw_data/customers/` into `certification_handson.bronze.customers`
-  using Auto Loader (incremental; already-loaded files are skipped).
+* `src/bronze_data_loading.py` – notebook that loads raw JSON files from
+  `/Volumes/certification_handson/bronze/raw_data/` into bronze tables:
+  * `customers` – Auto Loader (incremental)
+  * `orders` – `COPY INTO` (incremental, idempotent)
+  * `products` – `read_files` + `CREATE OR REPLACE TABLE` (full refresh)
 * `resources/data_loading.job.yml` – job that runs the notebook on serverless compute.
 * `databricks.yml` – bundle config (catalog `certification_handson`, schema `bronze`).
 

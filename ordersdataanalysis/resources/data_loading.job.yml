@@ -1,4 +1,4 @@
-# Job that runs the data_loading notebook (raw customer files -> bronze.customers).
+# Job that runs the bronze_data_loading notebook (raw files -> bronze.customers, bronze.orders, bronze.products).
 
 resources:
   jobs:
@@ -12,7 +12,7 @@ resources:
           default: ${var.schema}
 
       tasks:
-        - task_key: load_customers
+        - task_key: bronze_data_loading
           notebook_task:
-            notebook_path: ../src/data_loading.py
+            notebook_path: ../src/bronze_data_loading.py
           # No cluster defined: the task runs on serverless compute.
