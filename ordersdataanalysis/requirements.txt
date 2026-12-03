@@ -1,0 +1,8 @@
+# Python dependencies for the ordersdataanalysis bundle.
+# Install at the top of a notebook that needs them (path is relative to the notebook in src/):
+#   %pip install -r ../requirements.txt
+#
+# pandas is not listed: it is preinstalled on Databricks serverless and runtimes, and
+# reinstalling a different version can break PySpark. Only add packages that are not preinstalled.
+
+faker>=37,<38
